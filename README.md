@@ -4,26 +4,38 @@ A collection of beginner-friendly Windows PowerShell scripts.
 
 ## Documentation
 
-- [PowerShell syntax library](SYNTAX.md) - variables, arguments, operators,
+- [PowerShell syntax library](SYNTAX.md) — variables, arguments, operators,
   control statements, common commands, and command options.
-- [PowerShell tutorial](TUTORIAL.md) - create variables and functions, write
+- [PowerShell tutorial](TUTORIAL.md) — create variables and functions, write
   a script, and use the toolbox switchboard.
 
 ## Toolbox switchboard
 
-Run the main menu from Windows PowerShell or PowerShell 7:
+Run the main script from Windows PowerShell or PowerShell 7.
+
+First, add the repository directory to `PATH` either manually or by running:
 
 ```powershell
-.\toolbox.ps1
+.\setup\add_path.ps1
 ```
 
-You can also open one menu action directly:
+After setup, you can run toolbox commands from any directory:
+
+```text
+toolbox <optional-directory> <command> [arguments]
+```
+
+For example:
 
 ```powershell
-.\toolbox.ps1 -Action system
-.\toolbox.ps1 -Action network
-.\toolbox.ps1 -Action processes
-.\toolbox.ps1 -Action help
+# Display all commands, sorted by directory
+toolbox help
+
+# Add a Symfony user and hash the supplied password
+toolbox symfony add_user
+
+# Display Windows system, network, process, and help information
+toolbox info
 ```
 
-Use `Get-Help .\toolbox.ps1 -Full` to read the script's built-in help.
+Use `toolbox h` or `toolbox help` to display the available commands.
