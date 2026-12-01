@@ -1,0 +1,12 @@
+{
+  "git": {
+    "branches": {
+      "main": "main",
+      "dev": "dev",
+	  "rooster": "rooster-on-profile/jbax"
+    },
+    "locations": {
+      "toolbox": "C:\\scripts"
+    }
+  }
+}

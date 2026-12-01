@@ -1,3 +1,6 @@
+param(
+    [string]$Path
+)
 $toolboxRoot = Split-Path -Parent $PSScriptRoot
 $exclusionList = @('lib')
 $exclusionList += '.git'
@@ -43,5 +46,16 @@ function Get-CommandTree {
     }
 }
 
+if (-not $Path) {
+    $Path = $toolboxRoot
+}
+else {
+    $Path = Join-Path -Path $toolboxRoot -ChildPath $Path
+}
+# $path = $toolboxRoot + "\" + $Path
+if (-not (Test-Path -LiteralPath $Path -PathType Container)) {
+    Write-Host "Invalid path: $Path" -ForegroundColor Red
+    exit 1
+}
 # Print top-level commands and nested command folders.
-Get-CommandTree -Path $toolboxRoot
+Get-CommandTree -Path $path

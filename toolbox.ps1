@@ -18,7 +18,10 @@ if ($command -eq "help" -or $command -eq "-h" -or $command -eq "--help" -or $com
 		$Arguments = @("help")
 	}
 	else {
-		$Arguments[0] = "help"
+		$newArguments = @("help")
+		$newArguments += $Arguments
+		$Arguments = $newArguments
+		# $Arguments.Insert(0, "help")
 	}
 }
 $ResolvedCommand = $Command
